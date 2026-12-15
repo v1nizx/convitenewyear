@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#080d1e" />
+
+  <title>Convite de Ano Novo 2027</title>
+  <meta
+    name="description"
+    content="Você recebeu um convite especial de Ano Novo! Abra o envelope e adicione músicas à nossa playlist."
+  />
+
+  <!-- Open Graph para pré-visualização elegante no WhatsApp / Instagram -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="✨ Convite de Ano Novo 2027" />
+  <meta
+    property="og:description"
+    content="Toque para abrir o envelope, ver os detalhes da virada e adicionar suas músicas à nossa playlist!"
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body data-state="closed">
+  <!-- Fundo estrelado e fogos de artifício -->
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <!-- Barra flutuante de controle de som -->
+  <header class="top-bar">
+    <button
+      id="audio-toggle"
+      class="audio-btn"
+      type="button"
+      aria-label="Pausar música de fundo"
+      aria-pressed="true"
+      hidden
+    >
+      <span class="eq-bars" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+      <span id="audio-label" class="audio-label">Tocando</span>
+    </button>
+  </header>
+
+  <main class="stage">
+    <!-- CENA 1: ENVELOPE FECHADO COM SELO -->
+    <section id="envelope-scene" class="envelope-scene" aria-label="Envelope do convite">
+      <p class="pre-title" id="envelope-pre-title">Você recebeu um convite</p>
+
+      <div
+        id="envelope"
+        class="envelope"
+        role="button"
+        tabindex="0"
+        aria-label="Abrir envelope do convite de Ano Novo"
+      >
+        <div class="envelope-shadow" aria-hidden="true"></div>
+
+        <!-- Corpo traseiro do envelope -->
+        <div class="envelope-back" aria-hidden="true"></div>
+
+        <!-- Cartão interno (aparece deslizando na abertura) -->
+        <div class="letter-peek" aria-hidden="true">
+          <div class="letter-peek-inner">
+            <span class="letter-peek-kicker" id="peek-kicker">Réveillon 2027</span>
+            <span class="letter-peek-title">Você está convidado</span>
+            <span class="letter-peek-line"></span>
+          </div>
+        </div>
+
+        <!-- Dobras laterais e inferior (frente do envelope) -->
+        <div class="envelope-front" aria-hidden="true">
+          <div class="fold fold-left"></div>
+          <div class="fold fold-right"></div>
+          <div class="fold fold-bottom"></div>
+        </div>
+
+        <!-- Aba superior que gira em 3D -->
+        <div class="envelope-flap" aria-hidden="true">
+          <div class="flap-outer"></div>
+          <div class="flap-inner"></div>
+        </div>
+
+        <!-- Selo de cera central -->
+        <div id="wax-seal" class="wax-seal" aria-hidden="true">
+          <span class="seal-pulse"></span>
+          <span class="seal-body">
+            <span class="seal-ring">
+              <span class="seal-star">✦</span>
+              <span class="seal-year" id="seal-year">2027</span>
+            </span>
+          </span>
+        </div>
+      </div>
+
+      <p class="tap-hint" id="tap-hint">
+        <span class="tap-dot" aria-hidden="true"></span>
+        Toque no selo para abrir
+      </p>
+    </section>
+
+    <!-- CENA 2: CONVITE ABERTO -->
+    <section
+      id="invitation-scene"
+      class="invitation-scene"
+      aria-label="Conteúdo do convite de Ano Novo"
+      aria-hidden="true"
+    >
+      <article class="invite-card">
+        <!-- Moldura dourada interna -->
+        <div class="card-frame" aria-hidden="true">
+          <span class="corner corner-tl"></span>
+          <span class="corner corner-tr"></span>
+          <span class="corner corner-bl"></span>
+          <span class="corner corner-br"></span>
+        </div>
+
+        <div class="card-content">
+          <div class="reveal" style="--d: 0.08s">
+            <span class="event-kicker" id="event-kicker">✦ Réveillon 2027 ✦</span>
+          </div>
+
+          <h1 class="invite-title reveal" style="--d: 0.16s" id="invite-title">
+            Vamos celebrar a virada juntos!
+          </h1>
+
+          <p class="invite-message reveal" style="--d: 0.24s" id="invite-message">
+            Um novo ano merece começar com boa companhia, boas risadas e a trilha sonora perfeita.
+            Preparamos uma noite especial para brindarmos a chegada de 2027!
+          </p>
+
+          <div class="gold-divider reveal" style="--d: 0.30s" aria-hidden="true">
+            <span></span>
+            <i>✦</i>
+            <span></span>
+          </div>
+
+          <!-- Informações do evento -->
+          <dl class="details-grid reveal" style="--d: 0.36s">
+            <div class="detail-item">
+              <dt>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="3" />
+                  <path d="M16 2v4M8 2v4M3 10h18" />
+                </svg>
+                Data
+              </dt>
+              <dd id="event-date">31 de Dezembro</dd>
+            </div>
+
+            <div class="detail-item">
+              <dt>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 2" />
+                </svg>
+                Horário
+              </dt>
+              <dd id="event-time">A partir das 21h</dd>
+            </div>
+
+            <div class="detail-item detail-item-full">
+              <dt>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Z" />
+                  <circle cx="12" cy="11" r="2.2" />
+                </svg>
+                Local
+              </dt>
+              <dd id="event-location">Endereço da festa (edite em js/config.js)</dd>
+            </div>
+
+            <div class="detail-item detail-item-full" id="detail-note-wrap">
+              <dt>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M12 3l2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 8.2l5-.7L12 3Z" />
+                </svg>
+                Observação
+              </dt>
+              <dd id="event-note">Venha confortável e traga sua energia para a virada!</dd>
+            </div>
+          </dl>
+
+          <!-- Seção final: Playlist Colaborativa do Spotify -->
+          <div class="playlist-box reveal" style="--d: 0.46s">
+            <div class="playlist-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+                <path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6Z" />
+              </svg>
+              <span>Playlist Colaborativa</span>
+            </div>
+
+            <h2 class="playlist-heading" id="playlist-heading">
+              Adicione músicas à nossa playlist de Ano Novo
+            </h2>
+
+            <p class="playlist-desc" id="playlist-desc">
+              Coloque seus hits favoritos agora para que na hora da festa ninguém fique sem música
+              nem sem saber o que tocar!
+            </p>
+
+            <a
+              id="spotify-link"
+              class="spotify-btn"
+              href="https://open.spotify.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg class="spotify-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12 1.5C6.2 1.5 1.5 6.2 1.5 12S6.2 22.5 12 22.5 22.5 17.8 22.5 12 17.8 1.5 12 1.5Zm4.82 15.14a.75.75 0 0 1-1.03.25c-2.83-1.73-6.39-2.12-10.58-1.16a.75.75 0 0 1-.33-1.46c4.59-1.05 8.53-.6 11.69 1.34.35.22.46.68.25 1.03Zm1.28-2.86a.94.94 0 0 1-1.29.31c-3.24-1.99-8.18-2.57-12.01-1.4a.94.94 0 0 1-.55-1.8c4.37-1.33 9.81-.68 13.54 1.6.44.27.58.85.31 1.29Zm.11-2.98C14.33 8.5 7.93 8.29 4.22 9.42a1.12 1.12 0 1 1-.65-2.15c4.26-1.29 11.33-1.04 15.8 1.61a1.12 1.12 0 0 1-1.16 1.92Z"
+                />
+              </svg>
+              <span id="spotify-cta-label">Adicionar músicas no Spotify</span>
+              <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M7 17 17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+
+          <p class="invite-footer reveal" style="--d: 0.54s" id="invite-footer">
+            Esperamos você para brindar a chegada de 2027! 🥂✨
+          </p>
+        </div>
+      </article>
+
+      <button id="replay-btn" class="replay-btn" type="button">
+        Fechar envelope
+      </button>
+    </section>
+  </main>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
