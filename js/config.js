@@ -32,7 +32,7 @@ export const CONFIG = {
 
   // 👉 COLE AQUI o link de convite de colaboração da sua playlist no Spotify
   // Dica: no app do Spotify, abra a playlist > ícone "Convidar colaboradores" > Copiar link
-  spotifyPlaylistUrl: "https://open.spotify.com/playlist/0nPrC0U9VGMOKuvrO7tcz6?si=39ffc0535ef643b0&pt=2007c824c8adcaac8724cccdf4e3c78a",
+  spotifyPlaylistUrl: "https://open.spotify.com/playlist/0nPrC0U9VGMOKuvrO7tcz6?si=8x9wuxFhR_2he7Fiz_2CQg&utm_source=copy-link&pt=55e012932061d686bb7eddbe0cfc86a0&pi=UeNMQSLhQq6HC",
 
   // Assinatura / rodapé do convite
   footerMessage: "Esperamos você para brindar a chegada de 2027! 🥂✨",
